@@ -1,0 +1,265 @@
+.container {
+  flex: 1;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 5rem; /* For fixed navbar */
+}
+
+/* Background Blobs */
+.blob {
+  position: absolute;
+  filter: blur(80px);
+  z-index: 1;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.blob1 {
+  top: -10%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: var(--mint);
+  animation: float-slow 15s ease-in-out infinite alternate;
+}
+
+.blob2 {
+  bottom: 10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: var(--ocean-blue);
+  opacity: 0.3;
+  animation: float 20s ease-in-out infinite alternate-reverse;
+}
+
+.blob3 {
+  top: 40%;
+  left: 30%;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.8);
+  animation: float 12s ease-in-out infinite alternate;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 8rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+  align-items: center;
+}
+
+.heroLeft {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border);
+  color: var(--ocean-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--mint-dark);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(168, 230, 207, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(168, 230, 207, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 230, 207, 0); }
+}
+
+.title {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: var(--ocean-dark);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.highlight {
+  color: transparent;
+  background: linear-gradient(135deg, var(--ocean-blue) 0%, var(--mint-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  display: inline-block;
+  animation: float 6s ease-in-out infinite;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--grey);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 90%;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.mainCta {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.statItem h3 {
+  font-size: 2rem;
+  color: var(--ocean-dark);
+}
+
+.statItem p {
+  color: var(--grey);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.divider {
+  width: 2px;
+  height: 40px;
+  background: rgba(0,0,0,0.1);
+}
+
+.heroRight {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floatingTooth {
+  width: 300px;
+  height: 300px;
+  animation: float-slow 8s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toothSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 20px 30px rgba(50, 130, 184, 0.2));
+}
+
+.floatingCard1, .floatingCard2 {
+  position: absolute;
+  padding: 1rem 1.5rem !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+.floatingCard1 {
+  top: 15%;
+  left: 0;
+  z-index: 5;
+}
+
+.floatingCard2 {
+  bottom: 15%;
+  right: 0;
+  z-index: 5;
+  animation: float 7s ease-in-out infinite 1s; /* Delayed float */
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.iconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.cardHeader h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+  color: var(--ocean-dark);
+}
+
+.cardHeader p {
+  font-size: 0.8rem;
+  color: var(--grey);
+  margin: 0;
+}
+
+@media (max-width: 968px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .badge {
+    margin: 0 auto 2rem;
+  }
+  
+  .subtitle {
+    margin: 0 auto 2.5rem;
+  }
+  
+  .ctaGroup {
+    justify-content: center;
+  }
+  
+  .stats {
+    justify-content: center;
+  }
+  
+  .title {
+    font-size: 3.5rem;
+  }
+
+  .floatingCard1, .floatingCard2 {
+    display: none; /* Hide floating cards on mobile */
+  }
+}

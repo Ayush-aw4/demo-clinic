@@ -1,0 +1,61 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.input {
+  width: 100%;
+  padding: 1.25rem 1rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--dark);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--mint-dark);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.3);
+}
+
+.label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--grey);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+  transform-origin: left top;
+}
+
+/* Floating Label Magic */
+.input:focus ~ .label,
+.input:not(:placeholder-shown) ~ .label {
+  top: 0.5rem;
+  transform: translateY(0) scale(0.75);
+  color: var(--ocean-blue);
+  font-weight: 500;
+}
+
+.hasError {
+  border-color: var(--danger) !important;
+}
+
+.errorText {
+  position: absolute;
+  bottom: -1.25rem;
+  left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--danger);
+  animation: var(--animate-fade-in-up);
+}
